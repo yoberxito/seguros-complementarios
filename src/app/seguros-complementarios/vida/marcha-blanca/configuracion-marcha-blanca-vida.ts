@@ -5,19 +5,25 @@
  */
 export const MARCHA_BLANCA_VIDA: Readonly<{
   restringirSedeCentral: boolean;
-  codigoRedPermitida: string;
+codigosRedPermitidos: readonly string[];
 }> = {
   restringirSedeCentral: true,
-  codigoRedPermitida: '100'
+codigosRedPermitidos: ['100', '200']
 };
 
 export const AVISO_MARCHA_BLANCA_RED =
-  'Por el momento, el servicio se encuentra habilitado únicamente para ' +
-  'trabajadores de Sede Central de EsSalud. ' +
-  'Próximamente estará disponible para todas las redes asistenciales.';
+  'Actualmente, el servicio de afiliación digital al Seguro +Vida se encuentra habilitado ' +
+  'para los trabajadores de Sede Central de EsSalud, en el marco de su implementación progresiva a nivel nacional.\n\n' +
+  'Agradecemos su interés y comprensión durante esta etapa.\n\n' +
+  'Si desea afiliarse al Seguro +Vida, comuníquese con la Oficina de Recursos Humanos de su dependencia, ' +
+  'a fin de que esta canalice su solicitud ante las instancias correspondientes.'
 
 /** Control de navegacion/UI, NO autorizacion de endpoints backend. */
-export function redAdmitidaEnVida(codigoRed: string | null | undefined): boolean {
+export function redAdmitidaEnVida(
+  codigoRed: string | null | undefined
+): boolean {
   return !MARCHA_BLANCA_VIDA.restringirSedeCentral ||
-    (codigoRed ?? '').trim() === MARCHA_BLANCA_VIDA.codigoRedPermitida;
+    MARCHA_BLANCA_VIDA.codigosRedPermitidos.includes(
+      (codigoRed ?? '').trim()
+    );
 }

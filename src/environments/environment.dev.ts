@@ -4,7 +4,8 @@ export const environment = {
   logosPath: 'assets/images/logos-essalud',
   imagesPath: 'assets/images',
   entorno: 'QA',
-  
+  plusvida6012V2: true,
+  plusvidaAuditoriaSolo247: true,
   apiUrlServices: 'https://appsqa.essalud.gob.pe/sagw/mia-seguros-hijomenormayor',
   baseUrlVivaSolicitud: 'https://appsqa.essalud.gob.pe/sagw/viva-essalud/mia-api-solicitud-incapacidad',
   baseUrlDatosMaestros: 'https://appsqa.essalud.gob.pe/sagw/viva-essalud/viva-apidatosmaestros',

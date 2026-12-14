@@ -222,7 +222,7 @@ export class EntregaPublicaComponent
       === 'PERSONAL'
     ) {
 
-      return 'Personal / Planillas EsSalud';
+      return 'Oficina de Recursos Humanos';
     }
 
     return destinatario || '—';

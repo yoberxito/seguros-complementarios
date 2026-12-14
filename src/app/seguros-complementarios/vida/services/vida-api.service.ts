@@ -1407,14 +1407,14 @@ reservarActualizacion6012AntesDeSas(
   numeroDocumento: string
 ): Observable<ResultadoReserva6012> {
   return this.http.post<ResultadoReserva6012>(
-    `${this.baseUrlSeguros}/version6012/reservar-antes-sas`,
+    `${this.baseUrl}/version6012/reservar-antes-sas`,
     { registroInternoProceso, tipoDocumento, numeroDocumento }
   );
 }
 
 liberarReserva6012SiPublicado(registroInternoProceso: string): Observable<ResultadoLiberacion6012> {
   return this.http.post<ResultadoLiberacion6012>(
-    `${this.baseUrlSeguros}/version6012/liberar-si-publicado`,
+    `${this.baseUrl}/version6012/liberar-si-publicado`,
     { registroInternoProceso }
   );
 }
